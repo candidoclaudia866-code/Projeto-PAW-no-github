@@ -1,0 +1,537 @@
+/*IMPORTAÇÃO DE FONTES DO GOOGLE FONTS
+Bebas Neue = usada nos títulos
+Montserrat = usada nos textos do site*/
+@import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Montserrat:wght@300;400;500;600;700&display=swap');
+
+/*Remoção de margens e espaçamentos padrões de todos os elementos da página*/
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/*ESTILO GERAL DO BODY*/
+body{
+    background-color: #020617;
+    font-family: 'Montserrat', sans-serif;
+}
+
+/*CABEÇALHO DO SITE*/
+header{
+
+    background-color: #111827;
+    padding: 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    /*Linha azul na parte inferior*/
+    border-bottom: 3px solid #38bdf8;
+    /*Sombra do header*/
+    box-shadow: 0px 4px 12px rgba(0,0,0,0.5);
+}
+
+/*TÍTULO PRINCIPAL DO HEADER*/
+header h1{
+
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 55px;
+    letter-spacing: 2px;
+    color: #38bdf8;
+}
+
+/*MENU DE NAVEGAÇÃO*/
+nav{
+
+    display: flex;
+    gap: 20px;
+}
+
+/*LINKS DO MENU*/
+nav a{
+
+    color: #f1f5f9;
+    text-decoration: none;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+/*EFEITO AO PASSAR O MOUSE NOS LINKS*/
+nav a:hover{
+
+    color: #38bdf8;
+}
+
+/*CONTAINER PRINCIPAL DA HOME*/
+.home-container {
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 40px;
+    padding: 20px;
+}
+
+/*BLOCO DE TEXTO DA HOME*/
+.home-texto {
+
+    text-align: center;
+    max-width: 800px;
+    font-family: 'Bebas Neue', sans-serif;
+}
+
+/*TÍTULO DA HOME*/
+.home-texto h2{
+
+    font-size: 70px;
+    margin-bottom: 20px;
+    font-family: 'Bebas Neue', sans-serif;
+    letter-spacing: 2px;
+    color: #38bdf8;
+}
+
+/*PARÁGRAFO DA HOME*/
+.home-texto p{
+
+    font-size: 20px;
+    line-height: 1.6;
+    margin-bottom: 30px;
+    color: #cbd5e1;
+    font-family: 'Montserrat', sans-serif;
+}
+
+/*BOTÃO PADRÃO*/
+.botao{
+
+    background-color: #38bdf8;
+    color: #0f172a;
+    padding: 15px 30px;
+    text-decoration: none;
+    font-size: 18px;
+    font-weight: bold;
+    border-radius: 10px;
+    transition: 0.3s;
+}
+
+/*EFEITO DO BOTÃO AO PASSAR O MOUSE EM CIMA*/
+.botao:hover{
+
+    background-color: #0ea5e9;
+    transform: scale(1.05);
+}
+
+/*SEÇÃO DE PESQUISA/APRESENTAÇÃO*/
+.pesquisa{
+
+    padding: 60px 20px;
+    text-align: center;
+}
+
+/*TÍTULO DA PESQUISA*/
+.pesquisa h2{
+
+    margin-bottom: 20px;
+    font-size: 60px;
+    font-family: 'Bebas Neue', sans-serif;
+    letter-spacing: 2px;
+    color: #38bdf8;
+}
+
+/*TEXTO DA PESQUISA*/
+.pesquisa p{
+
+    max-width: 700px;
+    margin: auto;
+    font-size: 20px;
+    line-height: 1.6;
+    color: #cbd5e1;
+}
+
+/*GRID DOS FILMES*/
+.filmes-container{
+
+    padding: 40px;
+    display: grid;
+    /*Cria colunas automáticas responsivas*/
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 30px;
+}
+
+/*CARD DOS FILMES*/
+.card-filme{
+
+    background-color: #1e293b;
+    padding: 25px;
+    border-radius: 16px;
+    border: 1px solid #334155;
+    box-shadow: 0px 4px 15px rgba(0,0,0,0.4);
+    transition: 0.3s;
+}
+
+/*EFEITO DO CARD AO PASSAR O MOUSE*/
+.card-filme:hover{
+
+    transform: translateY(-6px);
+    border-color: #38bdf8;
+}
+
+/*TÍTULO DO FILME*/
+.card-filme h3{
+
+    margin-bottom: 15px;
+    font-size: 32px;
+    font-family: 'Bebas Neue', sans-serif;
+    letter-spacing: 1px;
+    color: #38bdf8;
+}
+
+/*PARÁGRAFOS DOS FILMES*/
+.card-filme p{
+
+    margin-bottom: 14px;
+    line-height: 1.9;
+    color: #cbd5e1;
+    font-size: 17px;
+    font-weight: 400;
+}
+
+/*BOTÕES/LINKS DOS CARDS*/
+.botao-link{
+
+    display: inline-block;
+    margin-top: 15px;
+    margin-right: 10px;
+    background-color: #38bdf8;
+    color: #0f172a;
+    padding: 12px 20px;
+    border-radius: 10px;
+    text-decoration: none;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+/*EFEITO DOS BOTÕES AO PASSAR O MOUSE*/
+.botao-link:hover{
+
+    background-color: #0ea5e9;
+    transform: scale(1.03);
+}
+
+/*BOTÃO DE REMOVER FILME*/
+.botao-remover{
+
+    background-color: #ef4444;
+    color: white;
+}
+
+/*EFEITO DO BOTÃO REMOVER*/
+.botao-remover:hover{
+
+    background-color: #dc2626;
+}
+
+/*SEÇÃO DOS FILMES GUARDADOS*/
+.guardados{
+
+    padding: 40px;
+}
+
+/*TÍTULO DOS GUARDADOS*/
+.guardados h2{
+
+    font-size: 50px;
+    margin-bottom: 30px;
+    font-family: 'Bebas Neue', sans-serif;
+    letter-spacing: 2px;
+    color: #38bdf8;
+}
+
+/*ÁREA DO FORMULÁRIO*/
+.formulario{
+
+    padding: 40px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/*FORMULÁRIO PRINCIPAL*/
+.formulario form{
+
+    background-color: #1e293b;
+    width: 100%;
+    max-width: 600px;
+    padding: 35px;
+    border-radius: 16px;
+    border: 1px solid #334155;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    box-shadow: 0px 4px 15px rgba(0,0,0,0.4);
+}
+
+/*TÍTULO DO FORMULÁRIO*/
+.formulario h2{
+
+    text-align: center;
+    margin-bottom: 20px;
+    color: #38bdf8;
+}
+
+/*INPUTS E TEXTAREA*/
+.formulario input,
+.formulario textarea{
+
+    padding: 15px;
+    border: 2px solid #334155;
+    border-radius: 10px;
+    background-color: #0f172a;
+    color: white;
+    outline: none;
+    font-size: 16px;
+    transition: 0.3s;
+}
+
+/*EFEITO AO CLICAR NOS INPUTS*/
+.formulario input:focus,
+.formulario textarea:focus{
+
+    border-color: #38bdf8;
+}
+
+/*CONFIGURAÇÃO DA TEXTAREA*/
+.formulario textarea{
+
+    resize: none;
+    height: 150px;
+}
+
+/*MENSAGEM FLASH*/
+.mensagem{
+
+    width: 90%;
+    max-width: 600px;
+    margin: 20px auto;
+    padding: 15px;
+    background-color: #22c55e;
+    color: white;
+    text-align: center;
+    border-radius: 10px;
+    font-weight: bold;
+    box-shadow: 0px 4px 10px rgba(0,0,0,0.3);
+}
+
+/*RESPONSIVIDADE PARA CELULARES*/
+@media(max-width: 768px){
+
+    header{
+
+        flex-direction: column;
+        gap: 20px;
+    }
+
+    .home-texto h2{
+
+        font-size: 40px;
+    }
+
+    .pesquisa input{
+
+        width: 90%;
+    }
+
+    .filmes-container{
+
+        padding: 20px;
+    }
+
+    .pesquisa form{
+
+        flex-direction: column;
+
+        align-items: center;
+    }
+
+}
+
+/*ÁREA SEM FILMES*/
+.sem-filmes{
+
+    text-align: center;
+    margin-top: 120px;
+}
+
+/*TÍTULO SEM FILMES*/
+.sem-filmes h3{
+
+    font-size: 40px;
+    margin-bottom: 15px;
+    color: #38bdf8;
+}
+
+/*TEXTO SEM FILMES*/
+.sem-filmes p{
+
+    font-size: 20px;
+    color: #cbd5e1;
+}
+
+/*SEÇÃO DE DESTAQUES*/
+.destaques{
+
+    margin-top: 100px;
+    text-align: center;
+}
+
+/*TÍTULO DOS DESTAQUES*/
+.destaques h2{
+
+    font-size: 45px;
+    margin-bottom: 40px;
+    font-family: 'Bebas Neue', sans-serif;
+    letter-spacing: 2px;
+    color: #38bdf8;
+}
+
+/*CONTAINER DOS POSTERS*/
+.posters{
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 20px;
+    flex-wrap: wrap;
+    margin-top: 30px;
+}
+
+/*IMAGENS DOS POSTERS*/
+.posters img{
+
+    width: 180px;
+    height: 270px;
+    object-fit: cover;
+    border-radius: 20px;
+    transition: 0.3s;
+    box-shadow: 0 0 20px rgba(0,0,0,0.5);
+}
+
+/*EFEITO DOS POSTERS*/
+.posters img:hover{
+
+    transform: scale(1.05);
+    box-shadow: 0 0 30px rgba(56,189,248,0.5);
+}
+
+/*CARD DOS POSTERS*/
+.poster-card{
+
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+/*RANKING DOS FILMES*/
+.ranking{
+
+    position: absolute;
+    top: -15px;
+    left: -10px;
+    background-color: #38bdf8;
+    color: #020617;
+    font-size: 22px;
+    font-weight: bold;
+    padding: 8px 14px;
+    border-radius: 12px;
+    z-index: 2;
+    box-shadow: 0 0 15px rgba(56,189,248,0.5);
+}
+
+/*BOTÃO DOS POSTERS*/
+.btn-poster{
+
+    margin-top: 15px;
+    background-color: #38bdf8;
+    color: #020617;
+    padding: 10px 20px;
+    border-radius: 12px;
+    text-decoration: none;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+/*EFEITO DO BOTÃO POSTER*/
+.btn-poster:hover{
+
+    transform: scale(1.05);
+    background-color: #7dd3fc;
+}
+
+/*MENSAGEM FLASH (segunda definição)*/
+.mensagem{
+
+    background-color: #49b11a;
+    color: white;
+    padding: 15px;
+    width: fit-content;
+    margin: 20px auto;
+    border-radius: 10px;
+    font-weight: bold;
+}
+
+/*RODAPÉ DO SITE*/
+.rodape {
+
+    background-color: #111827;
+    color: #38bdf8;
+    border-top: 3px solid #38bdf8;
+    text-align: center;
+    padding: 30px 20px;
+    margin-top: 200px;
+}
+
+/*TÍTULO DO RODAPÉ*/
+.rodape h3 {
+
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 35px;
+    margin-bottom: 10px;
+    letter-spacing: 2px;
+}
+
+/*PARÁGRAFOS DO RODAPÉ*/
+.rodape p {
+
+    font-family: 'Montserrat', sans-serif;
+    margin-bottom: 10px;
+    color: #ccc;
+}
+
+/*TEXTO DE COPYRIGHT*/
+.copyright {
+
+    font-size: 14px;
+    color: #888;
+}
+
+/* CONTAINER DO TÍTULO DA CATEGORIA */
+.titulo-categoria {
+
+    width: 100%;
+    background-color: #111827;
+    border-top: 3px solid #38bdf8;
+    border-bottom: 3px solid #38bdf8;
+    text-align: center;
+    padding: 15px 0;
+    margin: 60px 0 40px 0;
+
+}
+
+/* TEXTO DO NOME DA CATEGORIA */
+.titulo-categoria span {
+
+    color: #38bdf8;
+    font-size: 32px;
+    font-family: 'Bebas Neue', sans-serif;
+    letter-spacing: 2px;
+
+}

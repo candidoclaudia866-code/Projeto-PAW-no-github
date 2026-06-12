@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Filmes</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+</head>
+
+<body>
+
+    <header>
+
+    <h1>CineWeb</h1>
+
+    <nav>
+
+        <a href="/">Início</a>
+        <a href="/filmes">Filmes</a>
+        <a href="/guardados">Guardados</a>
+
+    </nav>
+
+    </header>
+
+    {% with mensagens = get_flashed_messages() %}
+
+        {% if mensagens %}
+
+            <div class="mensagem">
+                {{ mensagens[0] }}
+            </div>
+
+        {% endif %}
+
+    {% endwith %}
+
+<!--CONTEÚDO PRINCIPAL DA PÁGINA-->
+<main>
+
+    <!--SEÇÃO DE APRESENTAÇÃO DO CATÁLOGO-->
+    <section class="pesquisa">
+
+        <h2>Catálogo do CineWeb</h2>
+        <p>Explore nossa seleção especial de filmes, e prepare a pipoca para uma maratona inesquecível!</p>
+
+    </section>
+
+    <!--FILTRO E SEPARAÇÃO DE FILMES POR SUA CATEGORIA-->
+    <section class="categoria-filmes">
+
+        <div class="titulo-categoria">
+            <span>Ficção Científica</span>
+        </div>
+
+        <section class="filmes-container">
+
+            {% for filme in filmes %}
+
+                {% if filme.categoria == "Ficção Científica" %}
+
+        <div class="card-filme">
+
+            <h3>{{ filme.nome }}</h3>
+
+            <p><strong>Ano:</strong> {{ filme.ano }}</p>
+
+            <p><strong>Avaliação:</strong> {{ filme.avaliacao }}</p>
+
+            <p>{{ filme.sinopse }}</p>
+
+            <a class="botao-link" href="/guardar/{{ filme.id }}">Guardar filme</a>
+
+        </div>
+
+        {% endif %}
+
+        {% endfor %}
+
+    </section>
+
+    </section>
+
+    <section class="categoria-filmes">
+
+        <div class="titulo-categoria">
+            <span>Terror</span>
+        </div>
+
+        <section class="filmes-container">
+
+            {% for filme in filmes %}
+
+                {% if filme.categoria == "Terror" %}
+
+        <div class="card-filme">
+
+            <h3>{{ filme.nome }}</h3>
+
+            <p><strong>Ano:</strong> {{ filme.ano }}</p>
+
+            <p><strong>Avaliação:</strong> {{ filme.avaliacao }}</p>
+
+            <p>{{ filme.sinopse }}</p>
+
+            <a class="botao-link" href="/guardar/{{ filme.id }}">Guardar filme</a>
+
+        </div>
+
+        {% endif %}
+
+        {% endfor %}
+
+</section>
+
+    </section>
+
+    <section class="categoria-filmes">
+
+        <div class="titulo-categoria">
+            <span>Comédia</span>
+        </div>
+
+        <section class="filmes-container">
+
+            {% for filme in filmes %}
+
+                {% if filme.categoria == "Comédia" %}
+
+        <div class="card-filme">
+
+            <h3>{{ filme.nome }}</h3>
+
+            <p><strong>Ano:</strong> {{ filme.ano }}</p>
+
+            <p><strong>Avaliação:</strong> {{ filme.avaliacao }}</p>
+
+            <p>{{ filme.sinopse }}</p>
+
+            <a class="botao-link" href="/guardar/{{ filme.id }}">Guardar filme</a>
+
+        </div>
+
+        {% endif %}
+
+    {% endfor %}
+
+    </section>
+
+    </section>
+
+    <section class="categoria-filmes">
+
+        <div class="titulo-categoria">
+            <span>Suspense</span>
+        </div>
+
+        <section class="filmes-container">
+
+            {% for filme in filmes %}
+
+                {% if filme.categoria == "Suspense" %}
+
+        <div class="card-filme">
+
+            <h3>{{ filme.nome }}</h3>
+
+            <p><strong>Ano:</strong> {{ filme.ano }}</p>
+
+            <p><strong>Avaliação:</strong> {{ filme.avaliacao }}</p>
+
+            <p>{{ filme.sinopse }}</p>
+
+            <a class="botao-link" href="/guardar/{{ filme.id }}">Guardar filme</a>
+
+        </div>
+
+        {% endif %}
+
+        {% endfor %}
+
+    </section>
+
+    </section>
+
+    <section class="categoria-filmes">
+
+        <div class="titulo-categoria">
+            <span>Ação</span>
+        </div>
+
+        <section class="filmes-container">
+
+            {% for filme in filmes %}
+
+                {% if filme.categoria == "Ação" %}
+
+        <div class="card-filme">
+
+            <h3>{{ filme.nome }}</h3>
+
+            <p><strong>Ano:</strong> {{ filme.ano }}</p>
+
+            <p><strong>Avaliação:</strong> {{ filme.avaliacao }}</p>
+
+            <p>{{ filme.sinopse }}</p>
+
+            <a class="botao-link" href="/guardar/{{ filme.id }}">Guardar filme</a>
+
+        </div>
+
+        {% endif %}
+
+        {% endfor %}
+
+    </section>
+
+    </section>
+
+    <section class="categoria-filmes">
+
+        <div class="titulo-categoria">
+            <span>Animação</span>
+        </div>
+
+        <section class="filmes-container">
+
+            {% for filme in filmes %}
+
+                {% if filme.categoria == "Animação" %}
+
+        <div class="card-filme">
+
+            <h3>{{ filme.nome }}</h3>
+
+            <p><strong>Ano:</strong> {{ filme.ano }}</p>
+
+            <p><strong>Avaliação:</strong> {{ filme.avaliacao }}</p>
+
+            <p>{{ filme.sinopse }}</p>
+
+            <a class="botao-link" href="/guardar/{{ filme.id }}">Guardar filme</a>
+
+            </div>
+
+        {% endif %}
+
+        {% endfor %}
+
+        </section>
+
+    </section>
+
+    <section class="categoria-filmes">
+
+        <div class="titulo-categoria">
+            <span>Drama</span>
+        </div>
+
+        <section class="filmes-container">
+
+            {% for filme in filmes %}
+
+                {% if filme.categoria == "Drama" %}
+
+            <div class="card-filme">
+
+            <h3>{{ filme.nome }}</h3>
+
+            <p><strong>Ano:</strong> {{ filme.ano }}</p>
+
+            <p><strong>Avaliação:</strong> {{ filme.avaliacao }}</p>
+
+            <p>{{ filme.sinopse }}</p>
+
+            <a class="botao-link" href="/guardar/{{ filme.id }}">Guardar filme</a>
+
+        </div>
+
+        {% endif %}
+
+        {% endfor %}
+
+    </section>
+
+    </section>
+
+    <section class="categoria-filmes">
+
+        <div class="titulo-categoria">
+            <span>Romance</span>
+        </div>
+
+        <section class="filmes-container">
+
+            {% for filme in filmes %}
+
+                {% if filme.categoria == "Romance" %}
+
+        <div class="card-filme">
+
+            <h3>{{ filme.nome }}</h3>
+
+            <p><strong>Ano:</strong> {{ filme.ano }}</p>
+
+            <p><strong>Avaliação:</strong> {{ filme.avaliacao }}</p>
+
+            <p>{{ filme.sinopse }}</p>
+
+            <a class="botao-link" href="/guardar/{{ filme.id }}">Guardar filme</a>
+
+        </div>
+
+        {% endif %}
+
+        {% endfor %}
+
+    </section>
+
+    </section>
+
+    <section class="categoria-filmes">
+
+        <div class="titulo-categoria">
+            <span>Fantasia</span>
+        </div>
+
+        <section class="filmes-container">
+
+        {% for filme in filmes %}
+
+        {% if filme.categoria == "Fantasia" %}
+
+            <div class="card-filme">
+
+            <h3>{{ filme.nome }}</h3>
+
+            <p><strong>Ano:</strong> {{ filme.ano }}</p>
+
+            <p><strong>Avaliação:</strong> {{ filme.avaliacao }}</p>
+            
+            <p>{{ filme.sinopse }}</p>
+
+            <a class="botao-link" href="/guardar/{{ filme.id }}">Guardar filme</a>
+
+        </div>
+
+        {% endif %}
+
+        {% endfor %}
+
+    </section>
+
+    </section>
+
+</main>
+
+</body>
+</html>

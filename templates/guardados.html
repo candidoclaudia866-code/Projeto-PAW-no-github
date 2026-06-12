@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Filmes Guardados</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+</head>
+
+<body>
+
+    <header>
+
+        <h1>CineWeb</h1>
+
+    <nav>
+
+        <a href="/">Início</a>
+        <a href="/filmes">Filmes</a>
+        <a href="/guardados">Guardados</a>
+
+    </nav>
+
+    </header>
+
+    {% with mensagens = get_flashed_messages() %}
+
+        {% if mensagens %}
+
+            <div class="mensagem">
+                {{ mensagens[0] }}
+            </div>
+
+        {% endif %}
+
+    {% endwith %}
+
+    <main>
+
+    <!--SEÇÃO DOS FILMES GUARDADOS-->
+    <section class="guardados">
+
+        <h2>Minha Lista</h2>
+
+        <!--Verifica se existe algum filme salvo-->
+        {% if guardados %}
+
+            <!--LOOP DO JINJA/FLASK, percorre todos os filmes guardados presentes na variável "guardados"-->
+            {% for filme in guardados %}
+
+        <div class="card-filme">
+
+            <h3>{{ filme.nome }}</h3>
+            <p><strong>Ano:</strong>{{ filme.ano }}</p>
+            <p><strong>Avaliação:</strong>{{ filme.avaliacao }}</p>
+            <p>{{ filme.sinopse }}</p>
+            <a class="botao-link botao-remover" href="/remover/{{ filme.id }}">Remover</a>
+
+        </div>
+
+            <!--Final do loop-->
+            {% endfor %}
+
+            <!--Caso NÃO exista nenhum filme salvo-->
+            {% else %}
+
+        <!--Mensagem exibida quando a lista está vazia-->
+        <div class="sem-filmes">
+
+            <h3>Nenhum filme guardado.</h3>
+            <p>Os filmes que você salvar aparecerão aqui.</p>
+
+        </div>
+
+            <!--Final da verificação IF-->
+            {% endif %}
+
+        </section>
+
+    </main>
+
+</body>
+</html>

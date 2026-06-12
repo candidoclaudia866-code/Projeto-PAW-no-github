@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>CineWeb</title>
+
+    <!--Conecta o arquivo CSS externo ao HTML-->
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+</head>
+
+<body>
+
+    <!--BLOCO DE MENSAGENS FLASH DO FLASK
+    esse é o bloco que serve para exibir as mensagens temporárias
+    enviadas pelo Flask, como: "Filme guardado com sucesso!" e o "Erro ao salvar!"-->
+
+    {% with mensagens = get_flashed_messages() %}
+
+    {% if mensagens %}
+
+        {% for msg in mensagens %}
+
+            <!--Caixa visual da mensagem-->
+            <div class="mensagem">
+                {{ msg }}
+            </div>
+        {% endfor %}
+    {% endif %}
+
+    {% endwith %}
+
+    <header>
+
+        <h1>CineWeb</h1>
+
+        <!--Menu de navegação-->
+        <nav>
+
+        <!--Link para página inicial-->
+        <a href="/">Início</a>
+        <!--Link para página de filmes-->
+        <a href="/filmes">Filmes</a>
+        <!--Link para filmes guardados-->
+        <a href="/guardados">Guardados</a>
+
+    </nav>
+
+</header>
+
+    <main class="home-container">
+
+    <section class="home-texto">
+
+        <h2>Seu catálogo de filmes favorito</h2>
+
+            <p>Venha conhecer filmes incríveis, veja avaliações, e salve os seus favoritos para assistir depois!</p>
+
+    </section>
+
+    <!--SEÇÃO DOS FILMES EM DESTAQUE-->
+    <section class="destaques" id="destaques">
+
+        <h2>Filmes em alta no CineWeb</h2>
+
+<!--Container onde ficam todos os cards-->
+<div class="posters">
+
+    <div class="poster-card">
+
+        <span class="ranking">#1</span>
+        <img src="{{ url_for('static', filename='img/interestelar.jpg') }}">
+        <!--Formulário que envia uma requisição POST para guardar o filme com ID 20-->
+        <form action="/guardar/20" method="POST">
+        <button type="submit" class="btn-poster">Guardar filme</button>
+
+    </form>
+
+</div>
+
+    <div class="poster-card">
+
+        <span class="ranking">#2</span>
+        <img src="{{ url_for('static', filename='img/batman.jpg') }}">
+        <form action="/guardar/40" method="POST">
+        <button type="submit" class="btn-poster">Guardar filme</button>
+
+    </form>
+
+</div>
+
+    <div class="poster-card">
+
+        <span class="ranking">#3</span>
+        <img src="{{ url_for('static', filename='img/corra.jpg') }}">
+        <form action="/guardar/17" method="POST">
+        <button type="submit" class="btn-poster">Guardar filme</button>
+    
+    </form>
+
+</div>
+
+    <div class="poster-card">
+
+        <span class="ranking">#4</span>
+        <img src="{{ url_for('static', filename='img/whiplash,jpg.jpg') }}">
+        <form action="/guardar/10" method="POST">
+        <button type="submit" class="btn-poster">Guardar filme</button>
+
+    </form>
+
+</div>
+
+    <div class="poster-card">
+        <span class="ranking">#5</span>
+        <img src="{{ url_for('static', filename='img/clube da luta.png') }}">
+        <form action="/guardar/45" method="POST">
+        <button type="submit" class="btn-poster">Guardar filme</button>
+
+    </form>
+
+</div>
+
+    <div class="poster-card">
+        <span class="ranking">#6</span>
+        <img src="{{ url_for('static', filename='img/o poderoso chefao.jpg') }}">
+        <form action="/guardar/25" method="POST">
+        <button type="submit" class="btn-poster">Guardar filme</button>
+    </form>
+
+    </div>
+
+</div>
+
+    </section>
+
+</main>
+
+    <!--RODAPÉ DO SITE-->
+    <footer class="rodape">
+
+        <h3>CineWeb</h3>
+        <p>Seu catálogo de filmes favorito. Tenha acesso a vários filmes, salve os seus favoritos e aproveite o melhor do cinema!</p>
+        <p class="copyright">2026 CineWeb - Todos os direitos reservados.</p>
+
+    </footer>
+
+</body>
+</html>
